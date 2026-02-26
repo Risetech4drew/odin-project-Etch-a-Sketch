@@ -1,35 +1,39 @@
-const gridSquaresContainer = document.querySelector(
-  ".grid__squares__container",
-);
+const gridSquaresContainer = document.querySelector(".square__grid__container");
+const newGridBtn = document.querySelector(".new__grid__btn");
 
 let rows = 16;
 let cols = 16;
-let totalGridCells = rows * cols;
+let totalGridSquares = rows * cols;
 
 const handleMouseEnter = (e) => {
   e.target.style.backgroundColor = "black";
 };
 
-const handleMouseLeave = () => {
-  console.log("mouse has left");
+const setupSquareHoverListeners = () => {
+  const squares = document.querySelectorAll(".square");
+
+  squares.forEach((square) => {
+    square.addEventListener("mouseenter", handleMouseEnter);
+  });
+};
+
+const generateSquares = () => {
+  for (let i = 0; i < totalGridSquares; i++) {
+    const squareDiv = document.createElement("div");
+    squareDiv.classList.add("square");
+    gridSquaresContainer.appendChild(squareDiv);
+  }
+  setupSquareHoverListeners();
 };
 
 const createGridSquares = () => {
-  for (let i = 0; i < totalGridCells; i++) {
-    const gridSquare = document.createElement("div");
-    gridSquare.classList.add("square");
-    gridSquaresContainer.appendChild(gridSquare);
+  if (document.querySelector(".square")) {
+    gridSquaresContainer.innerHTML = "";
+    generateSquares();
+  } else {
+    generateSquares();
   }
 };
 
 createGridSquares();
-
-const squares = document.querySelectorAll(".square");
-
-squares.forEach((square) => {
-  square.addEventListener("mouseenter", handleMouseEnter);
-});
-
-// squares.forEach((square) => {
-//   square.addEventListener("mouseleave", handleMouseLeave);
-// });
+newGridBtn.addEventListener("click", createGridSquares);
