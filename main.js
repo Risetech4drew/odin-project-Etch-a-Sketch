@@ -1,19 +1,15 @@
-const gridSquaresContainer = document.querySelector(".square__grid__container");
+const gridContainer = document.querySelector(".square__grid__container");
 const newGridBtn = document.querySelector(".new__grid__btn");
 
 const initialNumberOfSquaresPerSide = 16;
 
-const handleMouseEnter = (e) => {
-  e.target.style.backgroundColor = "black";
-};
+// event delegation
 
-const setupSquareHoverListeners = () => {
-  const squares = document.querySelectorAll(".square");
-
-  squares.forEach((square) => {
-    square.addEventListener("mouseenter", handleMouseEnter);
-  });
-};
+gridContainer.addEventListener("mouseover", (e) => {
+  const square = e.target.closest(".square");
+  if (!square) return;
+  square.style.backgroundColor = "black";
+});
 
 const generateSquares = (numberOfSquaresPerSide) => {
   const totalGridSquares = numberOfSquaresPerSide * numberOfSquaresPerSide;
@@ -24,16 +20,15 @@ const generateSquares = (numberOfSquaresPerSide) => {
     squareDiv.classList.add("square");
     squareDiv.style.flex = `0 0 ${squareSize}%`;
     squareDiv.style.height = `${squareSize}%`;
-    gridSquaresContainer.appendChild(squareDiv);
+    gridContainer.appendChild(squareDiv);
   }
-  setupSquareHoverListeners();
 };
 
 const genereateNewSquareGrid = () => {
   const numberOfSquaresPerSide = prompt(
     "Enter  number of squares per side for the new grid: ",
   );
-  gridSquaresContainer.innerHTML = "";
+  gridContainer.replaceChildren();
   generateSquares(parseInt(numberOfSquaresPerSide));
 };
 
