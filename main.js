@@ -23,7 +23,7 @@ const generateSquares = (numberOfSquaresPerSide) => {
     const squareDiv = document.createElement("div");
     squareDiv.classList.add("square");
     squareDiv.style.flex = `0 0 ${squareSize}%`;
-    squareDiv.style.size = `${squareSize}%`;
+    squareDiv.style.height = `${squareSize}%`;
     gridSquaresContainer.appendChild(squareDiv);
   }
   setupSquareHoverListeners();
